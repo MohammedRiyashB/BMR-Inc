@@ -20,16 +20,15 @@ function getFounderAge(today = new Date()) {
 const founderSchema = {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
-  name: 'Mohammed Riyash B. | Founder & AI Developer',
+  name: 'Mohammed Riyash B | Founder & AI Developer',
   url: 'https://bmrinc.web.app/founder',
   mainEntity: {
     '@type': 'Person',
     '@id': 'https://bmrinc.web.app/founder#person',
-    name: 'Mohammed Riyash B.',
-    alternateName: 'Mohammed Riyash B',
-    jobTitle: 'Founder & AI Developer',
+    name: 'Mohammed Riyash B',
+        jobTitle: 'Founder & AI Developer',
     birthDate: '2007-05-10',
-    description: 'Mohammed Riyash B. is the founder of BMR Inc. and an independent AI developer building digital products across AI-assisted interaction, real-time communication, and weather visualization.',
+    description: 'Mohammed Riyash B is the founder of BMR Inc. and an independent AI developer building digital products across AI-assisted interaction, real-time communication, and weather visualization.',
     image: founderImage,
     url: 'https://bmrinc.web.app/founder',
     worksFor: {
@@ -109,8 +108,8 @@ export function Founder() {
   return (
     <main className="min-h-screen bg-[#050505] pt-28 md:pt-32 pb-24">
       <PageMeta
-        title="Mohammed Riyash B. | Founder & AI Developer — BMR Inc."
-        description="Official profile of Mohammed Riyash B., Founder and AI Developer at BMR Inc. Discover his projects: TeslaFieldAI, EarthWeatherChannel, and UmeTVChat."
+        title="Mohammed Riyash B | Founder & AI Developer — BMR Inc."
+        description="Official profile of Mohammed Riyash B, Founder and AI Developer at BMR Inc. Discover his projects: TeslaFieldAI, EarthWeatherChannel, and UmeTVChat."
         path="/founder"
       />
       <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-12">
@@ -125,7 +124,7 @@ export function Founder() {
             transition={{ duration: 0.6 }}
             className="text-4xl sm:text-5xl md:text-6xl font-medium tracking-tight leading-[1.05] text-white"
           >
-            Mohammed Riyash B.
+            Mohammed Riyash B
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 12 }}
@@ -145,7 +144,7 @@ export function Founder() {
         >
           <img
             src={founderImage}
-            alt="Mohammed Riyash B., Founder and AI Developer at BMR Inc."
+            alt="Mohammed Riyash B, Founder and AI Developer at BMR Inc."
             className="w-full aspect-[4/3] sm:aspect-[16/10] md:aspect-[16/9] max-h-[680px] object-cover object-[center_28%]"
             width="1280"
             height="1183"
@@ -177,7 +176,7 @@ export function Founder() {
             <span className="text-xs text-[#a7abb5] uppercase tracking-wider">About</span>
           </div>
           <p className="text-sm sm:text-base text-[#d0d2d8] leading-relaxed mt-4">
-            Mohammed Riyash B. is an independent AI developer and the founder of BMR Inc. He builds digital products focused on AI-assisted interaction, real-time communication, and global weather visualization. His current portfolio includes TeslaFieldAI, EarthWeatherChannel, and UmeTVChat. His work brings together hands-on web development, product design, and iterative experimentation.
+            Mohammed Riyash B is an independent AI developer and the founder of BMR Inc. He builds digital products focused on AI-assisted interaction, real-time communication, and global weather visualization. His current portfolio includes TeslaFieldAI, EarthWeatherChannel, and UmeTVChat. His work brings together hands-on web development, product design, and iterative experimentation.
           </p>
           <div className="flex flex-wrap gap-4 mt-5 text-sm">
             <a href="https://github.com/MohammedRiyashB" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-[#b7c7ff] hover:text-white transition-colors">
