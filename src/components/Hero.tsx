@@ -35,8 +35,7 @@ export function Hero() {
       />
 
       <div className="relative z-20 w-full max-w-7xl mx-auto px-6 lg:px-12">
-        <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="flex items-center gap-3 mb-8">
-          <span className="w-2 h-2 bg-[#0047FF] rounded-full shadow-[0_0_16px_rgba(0,71,255,0.8)]" />
+        <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="flex items-center mb-8">
           <span className="text-xs font-semibold tracking-[0.24em] text-[#a0a0a0] uppercase">Independent technology initiative</span>
         </motion.div>
 
