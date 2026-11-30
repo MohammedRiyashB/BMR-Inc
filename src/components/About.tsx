@@ -24,7 +24,7 @@ export function About() {
             className="text-lg text-[#888888] font-light leading-relaxed max-w-lg mb-12 space-y-6"
           >
             <p>
-              BMR Inc. is an independent technology initiative focused on developing digital products, AI-assisted experiences, and future-ready software platforms. Founded by Mohammed Riyash B., the portfolio brings together projects built around practical functionality and thoughtful user experiences.
+              BMR Inc. is an independent technology initiative focused on developing digital products, AI-assisted experiences, and future-ready software platforms. Founded by Mohammed Riyash B, the portfolio brings together projects built around practical functionality and thoughtful user experiences.
             </p>
             <p>
               Its current projects include UmeTVChat, TeslaFieldAI, and EarthWeatherChannel — spanning real-time communication, AI assistant development, and global weather visualization.
@@ -54,7 +54,7 @@ export function About() {
           <div className="h-72 w-full relative bg-[#0b0b0b] overflow-hidden">
             <img
               src="/founder.jpg?v=4"
-              alt="Mohammed Riyash B., founder of BMR Inc."
+              alt="Mohammed Riyash B, founder of BMR Inc."
               className="absolute inset-0 w-full h-full object-cover object-[center_22%]"
               loading="lazy"
               decoding="async"
@@ -66,7 +66,7 @@ export function About() {
           </div>
           <div className="p-8 md:p-10 relative z-10 -mt-8">
             <span className="text-xs font-semibold tracking-[0.2em] text-[#555555] uppercase block mb-5">Founder</span>
-            <h3 className="text-3xl md:text-4xl font-medium text-white mb-2">Mohammed Riyash B.</h3>
+            <h3 className="text-3xl md:text-4xl font-medium text-white mb-2">Mohammed Riyash B</h3>
             <p className="text-[#0047FF] font-medium tracking-wide uppercase text-xs mb-5">Founder & Engineer</p>
             <p className="text-[#888888] font-light leading-relaxed mb-7">
               Leading the direction and hands-on development of BMR Inc.'s portfolio across digital communication, AI, and weather visualization.
