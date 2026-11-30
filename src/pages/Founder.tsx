@@ -17,8 +17,8 @@ const founderSchema = {
     jobTitle: 'AI Developer & Founder',
     description: 'Mohammed Riyash B. is an independent AI developer and founder of BMR Inc., building digital products across AI-assisted interaction, real-time communication, and weather visualization.',
     image: [
-      'https://bmrinc.web.app/founder.jpg',
-      'https://bmrinc.web.app/founder.jpg'
+      'https://d2ol7oe51mr4n9.cloudfront.net/user_39eWi9jgHoRRmwAQ31be4YCdRoK/8d26bdaa-b365-4d83-a733-476002f79215.jpg',
+      'https://d2ol7oe51mr4n9.cloudfront.net/user_39eWi9jgHoRRmwAQ31be4YCdRoK/8d26bdaa-b365-4d83-a733-476002f79215.jpg'
     ],
     url: 'https://bmrinc.web.app/founder',
     worksFor: {
@@ -74,8 +74,22 @@ export function Founder() {
     script.textContent = JSON.stringify(founderSchema);
     document.head.appendChild(script);
 
+    const socialImage = document.createElement('meta');
+    socialImage.id = 'bmr-founder-social-image';
+    socialImage.setAttribute('property', 'og:image');
+    socialImage.content = 'https://d2ol7oe51mr4n9.cloudfront.net/user_39eWi9jgHoRRmwAQ31be4YCdRoK/8d26bdaa-b365-4d83-a733-476002f79215.jpg';
+    document.head.appendChild(socialImage);
+
+    const twitterImage = document.createElement('meta');
+    twitterImage.id = 'bmr-founder-twitter-image';
+    twitterImage.name = 'twitter:image';
+    twitterImage.content = 'https://d2ol7oe51mr4n9.cloudfront.net/user_39eWi9jgHoRRmwAQ31be4YCdRoK/8d26bdaa-b365-4d83-a733-476002f79215.jpg';
+    document.head.appendChild(twitterImage);
+
     return () => {
       document.getElementById('bmr-founder-profile-schema')?.remove();
+      document.getElementById('bmr-founder-social-image')?.remove();
+      document.getElementById('bmr-founder-twitter-image')?.remove();
     };
   }, []);
 
@@ -100,7 +114,7 @@ export function Founder() {
           >
             <div className="absolute -inset-2 sm:-inset-3 border border-white/10 translate-x-2 translate-y-2" />
             <img
-              src="/founder.jpg?v=5"
+              src="https://d2ol7oe51mr4n9.cloudfront.net/user_39eWi9jgHoRRmwAQ31be4YCdRoK/8d26bdaa-b365-4d83-a733-476002f79215.jpg"
               alt="Portrait of Mohammed Riyash B., AI Developer and Founder of BMR Inc."
               className="relative z-10 w-full aspect-[4/5] max-h-[720px] object-cover object-top bg-[#111111] border border-white/10"
               width="560"
