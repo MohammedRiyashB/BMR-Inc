@@ -1,6 +1,8 @@
 {
   "name": "BMR Inc.",
-  "description": "BMR Inc. develops digital products and technology projects across online communication, AI assistant software, and global weather visualization.",
+  "description": "BMR Inc. is an independent technology initiative founded by Mohammed Riyash B, developing digital products across AI-assisted interaction, real-time communication, and global weather visualization.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }
