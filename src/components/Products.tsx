@@ -156,7 +156,7 @@ export function Products() {
                   <ArrowRight size={16} />
                 </a>
                 <a
-                  href="/teslafieldai.wp.pdf"
+                  href="/teslafieldai-whitepaper.html"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-8 py-4 bg-transparent border border-white/20 text-white text-sm font-semibold uppercase tracking-widest hover:bg-white/5 transition-colors duration-300 rounded-sm inline-flex items-center gap-2"
