@@ -9,6 +9,9 @@ import { BackToTop } from './components/BackToTop';
 import { ScrollHandler } from './components/ScrollHandler';
 
 import { Home } from './pages/Home';
+import { Founder } from './pages/Founder';
+import { ProductDetail } from './pages/ProductDetail';
+import { ContactPage } from './pages/ContactPage';
 import { PrivacyPolicy } from './pages/PrivacyPolicy';
 import { TermsConditions } from './pages/TermsConditions';
 import { NotFound } from './pages/NotFound';
@@ -20,27 +23,29 @@ export default function App() {
     }
     window.scrollTo(0, 0);
 
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
     const lenis = new Lenis({
-      duration: 1.2,
+      duration: 1.05,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       gestureOrientation: 'vertical',
       smoothWheel: true,
       wheelMultiplier: 1,
-      touchMultiplier: 2,
+      touchMultiplier: 1.5,
       infinite: false,
     });
-    
-    // Force lenis to start at top on reload
-    lenis.scrollTo(0, { immediate: true });
 
-    function raf(time: number) {
+    lenis.scrollTo(0, { immediate: true });
+    let frameId = 0;
+    const raf = (time: number) => {
       lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-    requestAnimationFrame(raf);
+      frameId = requestAnimationFrame(raf);
+    };
+    frameId = requestAnimationFrame(raf);
 
     return () => {
+      cancelAnimationFrame(frameId);
       lenis.destroy();
     };
   }, []);
@@ -52,6 +57,9 @@ export default function App() {
         <Navbar />
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/founder" element={<Founder />} />
+          <Route path="/products/:slug" element={<ProductDetail />} />
+          <Route path="/contact" element={<ContactPage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/terms-conditions" element={<TermsConditions />} />
           <Route path="*" element={<NotFound />} />

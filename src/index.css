@@ -39,3 +39,21 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-brand-text-muted);
 }
+
+
+/* Respect platform motion preferences for accessibility and lighter rendering. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Keep image rendering stable while assets decode. */
+img {
+  height: auto;
+}

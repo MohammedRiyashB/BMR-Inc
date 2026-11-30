@@ -102,7 +102,7 @@ export function Contact() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="bg-[#050505] p-10 border border-white/5 rounded-sm"
           >
-            <form className="flex flex-col gap-6" onSubmit={handleSubmit} noValidate>
+            <form className="flex flex-col gap-6" onSubmit={handleSubmit}>
               
               {submitStatus === 'success' && (
                 <div className="p-4 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm rounded-sm flex items-center gap-3">
@@ -124,6 +124,8 @@ export function Contact() {
                   <input 
                     type="text" 
                     id="name"
+                    autoComplete="name"
+                    maxLength={100}
                     required
                     value={formData.name}
                     onChange={handleChange}
@@ -138,6 +140,8 @@ export function Contact() {
                   <input 
                     type="email" 
                     id="email"
+                    autoComplete="email"
+                    maxLength={254}
                     required
                     value={formData.email}
                     onChange={handleChange}
@@ -154,6 +158,7 @@ export function Contact() {
                 <input 
                   type="text" 
                   id="subject"
+                  maxLength={140}
                   required
                   value={formData.subject}
                   onChange={handleChange}
@@ -168,6 +173,7 @@ export function Contact() {
                 <label htmlFor="message" className="block text-xs font-semibold tracking-widest text-[#555555] uppercase mb-2">Message <span className="text-[#0047FF]">*</span></label>
                 <textarea 
                   id="message"
+                  maxLength={5000}
                   required
                   value={formData.message}
                   onChange={handleChange}

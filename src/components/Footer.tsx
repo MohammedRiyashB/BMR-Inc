@@ -38,8 +38,9 @@ export function Footer() {
                 <li><Link to="/#products" className="text-[#888888] hover:text-white transition-colors text-sm">Projects</Link></li>
                 <li><Link to="/#technology" className="text-[#888888] hover:text-white transition-colors text-sm">Technology</Link></li>
                 <li><Link to="/#about" className="text-[#888888] hover:text-white transition-colors text-sm">About</Link></li>
-                <li><Link to="/#vision" className="text-[#888888] hover:text-white transition-colors text-sm">Vision</Link></li>
-                <li><Link to="/#contact" className="text-[#888888] hover:text-white transition-colors text-sm">Contact</Link></li>
+                <li><Link to="/founder" className="text-[#888888] hover:text-white transition-colors text-sm">Founder</Link></li>
+                <li><Link to="/#journey" className="text-[#888888] hover:text-white transition-colors text-sm">Journey</Link></li>
+                <li><Link to="/contact" className="text-[#888888] hover:text-white transition-colors text-sm">Contact</Link></li>
               </ul>
             </div>
 
@@ -47,9 +48,9 @@ export function Footer() {
             <div>
               <h4 className="text-white font-medium mb-6 uppercase tracking-widest text-xs text-[#555555]">Products</h4>
               <ul className="flex flex-col gap-4">
-                <li><a href="https://umetvchat.web.app/" target="_blank" rel="noopener noreferrer" className="text-[#888888] hover:text-white transition-colors text-sm">UmeTVChat</a></li>
-                <li><a href="https://teslafieldai.web.app/" target="_blank" rel="noopener noreferrer" className="text-[#888888] hover:text-white transition-colors text-sm">TeslaFieldAI</a></li>
-                <li><a href="https://earthweatherchannel.web.app/" target="_blank" rel="noopener noreferrer" className="text-[#888888] hover:text-white transition-colors text-sm">EarthWeatherChannel</a></li>
+                <li><Link to="/products/umetvchat" className="text-[#888888] hover:text-white transition-colors text-sm">UmeTVChat</Link></li>
+                <li><Link to="/products/teslafieldai" className="text-[#888888] hover:text-white transition-colors text-sm">TeslaFieldAI</Link></li>
+                <li><Link to="/products/earthweatherchannel" className="text-[#888888] hover:text-white transition-colors text-sm">EarthWeatherChannel</Link></li>
               </ul>
             </div>
 

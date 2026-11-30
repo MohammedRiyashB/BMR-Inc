@@ -1,6 +1,7 @@
 import { motion, useMotionValue, useMotionTemplate } from 'motion/react';
 import { MouseEvent } from 'react';
 import { ArrowRight, Video, Cpu, CloudSun } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 export function Products() {
   const mouseX = useMotionValue(0);
@@ -99,6 +100,9 @@ export function Products() {
                   White Paper
                   <ArrowRight size={16} />
                 </a>
+                <Link to="/products/umetvchat" className="px-6 py-4 border border-white/10 text-white text-xs font-semibold uppercase tracking-widest hover:bg-white/5 transition-colors rounded-sm inline-flex items-center gap-2">
+                  Project details <ArrowRight size={15} />
+                </Link>
               </div>
               <div className="text-sm text-[#555555]">
                 Support: <a href="mailto:support.umetvchat@gmail.com" className="text-[#888888] hover:text-white transition-colors">support.umetvchat@gmail.com</a>
@@ -164,6 +168,9 @@ export function Products() {
                   White Paper
                   <ArrowRight size={16} />
                 </a>
+                <Link to="/products/teslafieldai" className="px-6 py-4 border border-white/10 text-white text-xs font-semibold uppercase tracking-widest hover:bg-white/5 transition-colors rounded-sm inline-flex items-center gap-2">
+                  Project details <ArrowRight size={15} />
+                </Link>
               </div>
               <div className="text-sm text-[#555555] mt-6">
                 Project: <a href="https://github.com/MohammedRiyashB/teslafield" target="_blank" rel="noopener noreferrer" className="text-[#888888] hover:text-white transition-colors">Source repository</a>
@@ -220,6 +227,9 @@ export function Products() {
                   Visit EarthWeatherChannel
                   <ArrowRight size={16} />
                 </a>
+                <Link to="/products/earthweatherchannel" className="px-6 py-4 border border-white/10 text-white text-xs font-semibold uppercase tracking-widest hover:bg-white/5 transition-colors rounded-sm inline-flex items-center gap-2">
+                  Project details <ArrowRight size={15} />
+                </Link>
               </div>
               <p className="text-xs text-[#555555] mt-6">
                 Not for emergency use. Follow official local meteorological authorities.

@@ -39,11 +39,10 @@ export function Navbar() {
 
   const navLinks = [
     { name: 'Company', href: '/#about' },
-    { name: 'Technology', href: '/#technology' },
-    { name: 'Products', href: '/#products' },
-    { name: 'Research', href: '/#vision' },
+    { name: 'Projects', href: '/#products' },
+    { name: 'Founder', href: '/founder' },
     { name: 'Journey', href: '/#journey' },
-    { name: 'Contact', href: '/#contact' },
+    { name: 'Contact', href: '/contact' },
   ];
 
   return (
