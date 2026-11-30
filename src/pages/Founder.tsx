@@ -92,7 +92,12 @@ export function Founder() {
 
     const socialMeta = [
       { id: 'bmr-founder-og-image', property: 'og:image', content: founderImage },
-      { id: 'bmr-founder-twitter-image', name: 'twitter:image', content: founderImage }
+      { id: 'bmr-founder-twitter-image', name: 'twitter:image', content: founderImage },
+      { id: 'bmr-founder-og-type', property: 'og:type', content: 'profile' },
+      { id: 'bmr-founder-og-site', property: 'og:site_name', content: 'BMR Inc.' },
+      { id: 'bmr-founder-og-image-alt', property: 'og:image:alt', content: 'Mohammed Riyash B — Founder and AI Developer at BMR Inc.' },
+      { id: 'bmr-founder-profile-first-name', property: 'profile:first_name', content: 'Mohammed' },
+      { id: 'bmr-founder-profile-last-name', property: 'profile:last_name', content: 'Riyash B' }
     ];
     socialMeta.forEach((item) => {
       const meta = document.createElement('meta');
