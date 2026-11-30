@@ -48,14 +48,14 @@ export function About() {
           transition={{ duration: 0.8 }}
           className="flex-1 w-full bg-[#111111] border border-white/5 rounded-sm relative overflow-hidden flex flex-col"
         >
-          <div className="h-48 w-full relative">
+          <div className="h-64 w-full relative">
             <img 
-              src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1000&auto=format&fit=crop" 
-              alt="Data Core" 
-              className="absolute inset-0 w-full h-full object-cover opacity-40 mix-blend-screen"
+              src="/founder.jpg" 
+              alt="Mohammed Riyash B., Founder of BMR Inc." 
+              className="absolute inset-0 w-full h-full object-cover object-[center_24%] opacity-85"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#111111] to-transparent" />
-            <div className="absolute top-0 right-0 w-32 h-32 bg-[radial-gradient(circle,_var(--tw-gradient-stops))] from-[rgba(0,71,255,0.2)] to-transparent pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#111111] via-[#111111]/10 to-transparent" />
+            <div className="absolute top-0 right-0 w-32 h-32 bg-[radial-gradient(circle,_var(--tw-gradient-stops))] from-[rgba(0,71,255,0.12)] to-transparent pointer-events-none" />
           </div>
           
           <div className="p-10 md:p-12 relative z-10 -mt-12">
