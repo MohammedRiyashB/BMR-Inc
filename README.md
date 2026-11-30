@@ -6,7 +6,7 @@ This repository contains the source code for the official BMR Inc. corporate web
 ## Official Links
 
 - **Website:** https://bmrinc.web.app/
-- **Founder:** Mohammed Riyash B.
+- **Founder:** Mohammed Riyash B
 - **Founder LinkedIn:** https://www.linkedin.com/in/mohammed-riyash-b-55b190366/
 - **Contact:** support.bmrinc@gmail.com
 
