@@ -26,7 +26,7 @@ export function About() {
               BMR Inc. is an independent technology company focused on developing intelligent digital products, artificial intelligence technologies, and future-ready software platforms from the ground up. Founded by Mohammed Riyash B., BMR Inc. builds practical technology with a focus on engineering, innovation, and human-centered experiences.
             </p>
             <p>
-              Our portfolio includes UmeTVChat and EARTH AI, alongside ongoing research and development in AI, software technology, digital communication, and next-generation platforms. We prioritize engineering excellence, precise design, security, and practical utility in everything we build.
+              Our portfolio includes UmeTVChat, TeslaFieldAI, and EarthWeatherChannel - projects spanning digital communication, AI assistant development, and global weather visualization. We prioritize engineering excellence, precise design, security, and practical utility in everything we build.
             </p>
           </motion.div>
           
