@@ -43,7 +43,7 @@ export function PageMeta({ title, description, path }: PageMetaProps) {
     return () => {
       document.title = 'BMR Inc. | Building Intelligence for the Future';
       const defaultUrl = 'https://bmrinc.web.app/';
-      const defaultDescription = 'BMR Inc. develops digital products and technology projects across online communication, AI assistant software, and global weather visualization.';
+      const defaultDescription = 'BMR Inc. is an independent technology initiative founded by Mohammed Riyash B, developing digital products in AI-assisted interaction, real-time communication, and global weather visualization.';
       const descriptionMeta = document.head.querySelector<HTMLMetaElement>('meta[name="description"]');
       if (descriptionMeta) descriptionMeta.content = defaultDescription;
       const ogTitle = document.head.querySelector<HTMLMetaElement>('meta[property="og:title"]');
