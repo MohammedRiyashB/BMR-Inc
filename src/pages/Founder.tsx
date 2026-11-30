@@ -20,19 +20,24 @@ function getFounderAge(today = new Date()) {
 const founderSchema = {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
-  name: 'Mohammed Riyash B | Founder & AI Developer',
+  '@id': 'https://bmrinc.web.app/founder#profile',
+  name: 'Mohammed Riyash B — Founder & AI Developer',
   url: 'https://bmrinc.web.app/founder',
+  inLanguage: 'en-IN',
+  dateModified: '2026-11-30',
   mainEntity: {
     '@type': 'Person',
     '@id': 'https://bmrinc.web.app/founder#person',
     name: 'Mohammed Riyash B',
-        jobTitle: 'Founder & AI Developer',
-    birthDate: '2007-05-10',
-    description: 'Mohammed Riyash B is the founder of BMR Inc. and an independent AI developer building digital products across AI-assisted interaction, real-time communication, and weather visualization.',
-    image: founderImage,
     url: 'https://bmrinc.web.app/founder',
+    mainEntityOfPage: 'https://bmrinc.web.app/founder',
+    image: [founderImage, 'https://bmrinc.web.app/founder.jpg'],
+    birthDate: '2007-05-10',
+    jobTitle: 'Founder & AI Developer',
+    description: 'Mohammed Riyash B is an independent AI developer and the founder of BMR Inc., an independent technology initiative. His public project portfolio includes TeslaFieldAI, EarthWeatherChannel, and UmeTVChat.',
     worksFor: {
       '@type': 'Organization',
+      '@id': 'https://bmrinc.web.app/#organization',
       name: 'BMR Inc.',
       url: 'https://bmrinc.web.app/'
     },
@@ -109,7 +114,7 @@ export function Founder() {
     <main className="min-h-screen bg-[#050505] pt-28 md:pt-32 pb-24">
       <PageMeta
         title="Mohammed Riyash B | Founder & AI Developer — BMR Inc."
-        description="Official profile of Mohammed Riyash B, Founder and AI Developer at BMR Inc. Discover his projects: TeslaFieldAI, EarthWeatherChannel, and UmeTVChat."
+        description="Official founder profile of Mohammed Riyash B, Founder and AI Developer at BMR Inc. View his background, public profile links, and projects: TeslaFieldAI, EarthWeatherChannel, and UmeTVChat."
         path="/founder"
       />
       <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-12">
