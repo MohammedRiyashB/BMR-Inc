@@ -53,7 +53,7 @@ body {
   }
 }
 
-/* Keep image rendering stable while assets decode. */
+/* Images stay within their containers without overriding Tailwind height utilities. */
 img {
-  height: auto;
+  max-width: 100%;
 }
