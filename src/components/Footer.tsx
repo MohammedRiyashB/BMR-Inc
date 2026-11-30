@@ -48,7 +48,8 @@ export function Footer() {
               <h4 className="text-white font-medium mb-6 uppercase tracking-widest text-xs text-[#555555]">Products</h4>
               <ul className="flex flex-col gap-4">
                 <li><a href="https://umetvchat.web.app/" target="_blank" rel="noopener noreferrer" className="text-[#888888] hover:text-white transition-colors text-sm">UmeTVChat</a></li>
-                <li><a href="mailto:earthaispace@gmail.com" className="text-[#888888] hover:text-white transition-colors text-sm">EARTH AI</a></li>
+                <li><a href="https://teslafieldai.web.app/" target="_blank" rel="noopener noreferrer" className="text-[#888888] hover:text-white transition-colors text-sm">TeslaFieldAI</a></li>
+                <li><a href="https://earthweatherchannel.web.app/" target="_blank" rel="noopener noreferrer" className="text-[#888888] hover:text-white transition-colors text-sm">EarthWeatherChannel</a></li>
               </ul>
             </div>
 
