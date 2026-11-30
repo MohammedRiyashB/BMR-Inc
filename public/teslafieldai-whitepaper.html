@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="TeslaFieldAI product whitepaper by BMR Inc. Technical overview, architecture, capabilities, security boundaries, limitations and roadmap.">
+<meta name="theme-color" content="#ffffff">
+<title>TeslaFieldAI — Product Whitepaper | BMR Inc.</title>
+<style>
+:root{--ink:#101828;--muted:#667085;--line:#e4e7ec;--blue:#1649d8;--pale:#f3f6ff;--paper:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f2f4f7;color:var(--ink);font:16px/1.68 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.top{position:sticky;top:0;z-index:5;background:#ffffffeb;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.topin{max-width:1040px;margin:auto;padding:12px 28px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.brand{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.action{border:0;background:var(--blue);color:#fff;border-radius:7px;padding:10px 16px;font-weight:700;cursor:pointer}
+main{max-width:880px;margin:36px auto 80px;padding:0 24px}
+.sheet{background:var(--paper);padding:72px 76px;margin:0 auto 24px;border:1px solid var(--line);box-shadow:0 12px 35px #1018280a}
+.cover{min-height:780px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.kicker{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+.cover h1{font-size:clamp(42px,7vw,66px);line-height:1.04;letter-spacing:-.055em;margin:30px 0 20px;max-width:640px}
+.lead{font-size:20px;line-height:1.55;color:#475467;max-width:590px}
+.rule{height:4px;width:74px;background:var(--blue);margin:32px 0}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;border-top:1px solid var(--line);padding-top:22px;margin-top:60px}
+.meta b{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.meta span{font-size:14px}
+.orb{position:absolute;right:-170px;top:150px;width:430px;height:430px;border:1px solid #1649d820;border-radius:50%;box-shadow:0 0 0 38px #1649d808,0 0 0 84px #1649d806}
+.orb:after{content:"";position:absolute;inset:90px;border:1px solid #1649d830;border-radius:50%}
+h2{font-size:27px;line-height:1.2;letter-spacing:-.035em;margin:0 0 22px}
+h3{font-size:17px;margin:28px 0 8px;letter-spacing:-.01em}
+p{margin:0 0 14px}
+.small{color:var(--muted);font-size:13px}
+.eyebrow{color:var(--blue);font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;margin-bottom:12px}
+ul,ol{padding-left:22px;margin:10px 0 18px}li{padding-left:4px;margin:5px 0}
+table{width:100%;border-collapse:collapse;margin:18px 0 22px;font-size:13px;line-height:1.55}
+th{text-align:left;background:#f5f7fa;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#475467}
+td,th{border:1px solid var(--line);padding:11px 12px;vertical-align:top}
+.callout{border-left:3px solid var(--blue);background:var(--pale);padding:16px 18px;margin:18px 0;color:#344054}
+.pill{display:inline-block;border:1px solid #c7d7fe;color:#1649d8;background:#f5f8ff;border-radius:99px;padding:3px 9px;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.links a{color:var(--blue);text-decoration:none;overflow-wrap:anywhere}
+.links a:hover{text-decoration:underline}
+.footer{border-top:1px solid var(--line);padding-top:18px;margin-top:48px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:15px}
+.pagebreak{break-before:page}
+@media(max-width:700px){main{margin:12px auto 36px;padding:0 10px}.sheet{padding:36px 24px}.cover{min-height:660px}.orb{right:-280px;top:200px;width:400px;height:400px}.meta{grid-template-columns:1fr 1fr}.topin{padding:10px 14px}}
+@media print{
+ @page{size:A4;margin:17mm 16mm}
+ body{background:#fff;font-size:10.5pt;line-height:1.55;color:#111}
+ .top{display:none}main{max-width:none;margin:0;padding:0}
+ .sheet{border:0;box-shadow:none;margin:0;padding:0;min-height:0;break-after:page}
+ .cover{min-height:255mm;break-after:page}
+ .pagebreak{break-before:page}
+ h2,h3{break-after:avoid}table,.callout{break-inside:avoid}
+ a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin"><div class="brand">BMR Inc. · Research & Products</div><button class="action" onclick="window.print()">Print / Save as PDF</button></div></header>
+<main>
+<section class="sheet cover">
+  <div class="orb" aria-hidden="true"></div>
+  <div>
+    <div class="kicker">BMR Inc. · Product Whitepaper · 2026</div>
+    <h1>TeslaFieldAI</h1>
+    <div class="rule"></div>
+    <p class="lead">An independent AI assistant project built around authenticated conversations, a lightweight web experience, model-routing choices, speech interfaces, and an MCP connector.</p>
+    <p class="small">A technical overview of the product’s current architecture, documented capabilities, operating boundaries, and development direction.</p>
+  </div>
+  <div>
+    <div class="meta">
+      <div><b>Publisher</b><span>BMR Inc.</span></div>
+      <div><b>Project</b><span>TeslaFieldAI</span></div>
+      <div><b>Product website</b><span>teslafieldai.web.app</span></div>
+      <div><b>Document snapshot</b><span>30 November 2026</span></div>
+      <div><b>Project lead</b><span>Mohammed Riyash B.</span></div>
+      <div><b>Document type</b><span>Product & technical overview</span></div>
+    </div>
+    <div class="footer"><span>TESLAFIELDAI · BMR INC.</span><span>01 / INTRODUCTION</span></div>
+  </div>
+</section>
+
+<section class="sheet">
+  <div class="eyebrow">01 · Overview</div>
+  <h2>Purpose and product direction</h2>
+  <p>TeslaFieldAI is an independent AI assistant project intended to bring a browser-based chat experience together with authenticated access, server-side model requests, optional model routing, speech features, and a standards-based connector interface.</p>
+  <p>The product is designed as a practical software system rather than a claim of proprietary foundation-model research. It combines a client application with backend services and external model infrastructure. Availability and performance therefore depend on the services and configurations used at runtime.</p>
+  <div class="callout"><b>Product principle</b><br>Keep the user experience simple, keep provider credentials on the server, and make optional services explicit instead of silently switching users to a different or paid model.</div>
+  <h3>Project links</h3>
+  <p class="links"><a href="https://teslafieldai.web.app/">TeslaFieldAI website</a> · <a href="https://github.com/MohammedRiyashB/teslafield">Source repository</a> · <a href="https://teslafield-api.onrender.com/">API service</a> · <a href="https://teslafield-api.onrender.com/mcp">MCP endpoint</a></p>
+  <h3>What this document covers</h3>
+  <ul><li>Current application and service architecture.</li><li>Documented authentication, chat, speech, and connector capabilities.</li><li>Security and data-handling boundaries.</li><li>Known limitations, deployment dependencies, and a staged roadmap.</li></ul>
+  <div class="footer"><span>BMR Inc. · TeslaFieldAI</span><span>02 / OVERVIEW</span></div>
+</section>
+
+<section class="sheet">
+  <div class="eyebrow">02 · Architecture</div>
+  <h2>System architecture</h2>
+  <p>The deployed design separates the browser interface from protected backend operations. Identity is established through Firebase Authentication; the API verifies Firebase ID tokens before protected requests. Model and speech-provider credentials are configured in backend environments rather than shipped as browser secrets.</p>
+  <table>
+    <thead><tr><th>Layer</th><th>Documented implementation</th><th>Operational note</th></tr></thead>
+    <tbody>
+      <tr><td>Web client</td><td>Static HTML, CSS and JavaScript with an installable PWA shell.</td><td>Runs in the browser; user preferences and local history may remain browser-side.</td></tr>
+      <tr><td>Authentication</td><td>Firebase Authentication with Google sign-in; backend verifies Firebase ID tokens.</td><td>Authorized domains and provider setup must match the deployed site.</td></tr>
+      <tr><td>Chat API</td><td>Node.js HTTP service hosted on Render.</td><td>Protected routes require valid identity tokens; rate limits apply.</td></tr>
+      <tr><td>Default chat engine</td><td>TeslaFieldAI Qwen3-0.6B model service hosted through Hugging Face Spaces.</td><td>Free hosting can sleep, queue requests, or be unavailable.</td></tr>
+      <tr><td>Optional model routing</td><td>OpenRouter catalogue restricted to explicitly free model IDs.</td><td>Requires backend configuration; no paid-model fallback is intended.</td></tr>
+      <tr><td>Speech</td><td>Browser MediaRecorder, transcription endpoint, and text-to-speech endpoint.</td><td>Provider availability and browser support vary.</td></tr>
+      <tr><td>Connector</td><td>MCP endpoint with OAuth authorization-code flow and PKCE.</td><td>Requires a private OAuth secret and client-side consent/sign-in flow.</td></tr>
+      <tr><td>Conversation storage</td><td>Browser cache plus optional Firebase Cloud Firestore.</td><td>Cloud history requires Firestore setup and deployed security rules.</td></tr>
+    </tbody>
+  </table>
+  <h3>Request flow</h3>
+  <ol><li>A visitor opens the TeslaFieldAI web client and signs in with Google when a protected feature requires identity.</li><li>The browser obtains a Firebase ID token and sends it to the backend over HTTPS.</li><li>The backend verifies the token, applies request controls, and routes the task to the configured model or speech service.</li><li>The client displays the returned response. Optional conversation synchronization uses owner-scoped Firestore access when configured.</li></ol>
+  <div class="callout"><b>Model selection and fallback</b><br>The documented default is the Teslafield Qwen3-0.6B service. Optional OpenRouter routing accepts free model IDs only when enabled on the backend. Paid model IDs are rejected and there is no automatic paid-provider fallback.</div>
+  <div class="footer"><span>BMR Inc. · TeslaFieldAI</span><span>03 / ARCHITECTURE</span></div>
+</section>
+
+<section class="sheet">
+  <div class="eyebrow">03 · Capabilities</div>
+  <h2>Documented product capabilities</h2>
+  <table>
+    <thead><tr><th>Capability</th><th>Current status</th><th>What it means</th></tr></thead>
+    <tbody>
+      <tr><td>Browser chat interface</td><td><span class="pill">Implemented</span></td><td>Static web client with a chat experience and PWA shell.</td></tr>
+      <tr><td>Google sign-in</td><td><span class="pill">Implemented</span></td><td>Firebase Authentication sign-in; protected API requests verify identity tokens.</td></tr>
+      <tr><td>Default AI model</td><td><span class="pill">Configured</span></td><td>Qwen3-0.6B chat Space is documented as the default model service.</td></tr>
+      <tr><td>Free-only external model routing</td><td><span class="pill">Optional</span></td><td>Available only when OpenRouter credentials and eligible free endpoints are configured.</td></tr>
+      <tr><td>Speech transcription</td><td><span class="pill">Implemented</span></td><td>Browser audio capture and a transcription endpoint; provider availability varies.</td></tr>
+      <tr><td>Text-to-speech</td><td><span class="pill">Implemented</span></td><td>Voice output endpoint; provider availability varies.</td></tr>
+      <tr><td>MCP / OAuth connector</td><td><span class="pill">Implemented</span></td><td>Authorization-code flow with PKCE and a dedicated <code>teslafield:chat</code> scope.</td></tr>
+      <tr><td>Cloud conversation history</td><td><span class="pill">Setup-dependent</span></td><td>Firestore endpoints and rules are present; database creation and rule deployment are required.</td></tr>
+      <tr><td>Live duplex voice</td><td><span class="pill">Not implemented</span></td><td>No end-to-end interruptible WebRTC voice conversation is documented.</td></tr>
+      <tr><td>File understanding</td><td><span class="pill">Not implemented</span></td><td>File selection does not currently enable document upload or analysis.</td></tr>
+      <tr><td>Payments and credits</td><td><span class="pill">Not configured</span></td><td>No payment processor or durable credit ledger is configured.</td></tr>
+    </tbody>
+  </table>
+  <h3>Product experience</h3>
+  <p>The client is designed to provide a complete-response chat workflow. The current web client is documented as non-streaming; users should not be promised token-by-token streaming or a live voice call experience. Microphone capture/transcription and text-to-speech are distinct features, not a full duplex conversation.</p>
+  <p class="small">Capability status reflects the project documentation and repository snapshot on 30 November 2026. It is not an independent production penetration test or a service-level guarantee.</p>
+  <div class="footer"><span>BMR Inc. · TeslaFieldAI</span><span>04 / CAPABILITIES</span></div>
+</section>
+
+<section class="sheet">
+  <div class="eyebrow">04 · Security & data</div>
+  <h2>Security and data boundaries</h2>
+  <p>The system uses a server-side boundary for protected operations. API keys, OAuth signing secrets, service-account credentials, and provider tokens must remain in protected deployment environments. They must not be included in the public web bundle or committed to source control.</p>
+  <h3>Documented controls</h3>
+  <ul>
+    <li>Firebase ID-token verification on protected backend routes.</li>
+    <li>Backend-side provider calls so provider credentials are not exposed in browser code.</li>
+    <li>Configurable trusted-origin CORS restrictions.</li>
+    <li>Rate limiting on API requests; the current free Render deployment is documented as single-instance and uses process-local state for some controls.</li>
+    <li>Owner-scoped Firestore rules are provided for optional cloud history; rules and database setup must be completed by the project administrator.</li>
+    <li>OAuth authorization-code flow with PKCE and a private <code>TESLAFIELD_OAUTH_SECRET</code>.</li>
+  </ul>
+  <h3>Privacy and provider boundaries</h3>
+  <p>When an AI or speech request is made, the relevant input may be processed by the configured model or speech provider. The exact provider path depends on enabled features and runtime configuration. Optional OpenRouter routing is subject to the selected endpoint’s policies and availability; request-level privacy controls are not a blanket guarantee that no provider logs data.</p>
+  <p>Users should avoid entering passwords, payment credentials, government identifiers, medical records, or other highly sensitive information into an AI prompt. The app should publish and maintain current privacy terms that describe the data collected, providers used, retention periods, and user controls.</p>
+  <div class="callout"><b>Deployment responsibility</b><br>A green health check confirms only that a lightweight probe received a response. It does not prove model readiness, output quality, data freshness, security certification, or guaranteed uptime.</div>
+  <h3>Security operations still required</h3>
+  <ul><li>Keep deployment secrets private and rotate any exposed credentials.</li><li>Confirm Firebase authorized domains, Firestore rules, and backend CORS origins before public release.</li><li>Move process-local rate-limit and OAuth state to a shared store before horizontal scaling.</li><li>Run authenticated production smoke tests and review provider privacy/retention settings before enabling new integrations.</li></ul>
+  <div class="footer"><span>BMR Inc. · TeslaFieldAI</span><span>05 / SECURITY</span></div>
+</section>
+
+<section class="sheet">
+  <div class="eyebrow">05 · Operations</div>
+  <h2>Deployment model and known limitations</h2>
+  <table>
+    <thead><tr><th>Service</th><th>Role</th><th>Dependency / limitation</th></tr></thead>
+    <tbody>
+      <tr><td>Firebase Hosting</td><td>Delivers the web application.</td><td>Firebase project configuration and authorized domain setup are required.</td></tr>
+      <tr><td>Render</td><td>Hosts the Node.js API.</td><td>Free instances can sleep; the current deployment is described as single-instance.</td></tr>
+      <tr><td>Hugging Face Spaces</td><td>Hosts model and optional speech services.</td><td>Free hardware may queue, sleep, or become unavailable; a health probe does not prove inference readiness.</td></tr>
+      <tr><td>Firebase Firestore</td><td>Optional cloud conversation storage.</td><td>Requires database creation, security-rule deployment, and runtime configuration.</td></tr>
+      <tr><td>OpenRouter</td><td>Optional external model routing.</td><td>Requires a private API key and an available eligible free endpoint; no paid fallback.</td></tr>
+    </tbody>
+  </table>
+  <h3>Known limitations</h3>
+  <ul>
+    <li>Free-tier hosting and model services do not provide guaranteed uptime, response time, or inference availability.</li>
+    <li>Some provider-dependent speech functions may be unavailable at a given time.</li>
+    <li>Current web chat responses are complete-response rather than token-streamed.</li>
+    <li>Full duplex voice, file analysis, billing, and a durable credit ledger are not currently implemented/configured.</li>
+    <li>Some rate-limit buckets, OAuth authorization state/codes, and idempotency results are process-local; horizontal scaling needs shared state.</li>
+    <li>Firestore history remains inactive until the owner completes database and rule setup; browser-local history is the fallback.</li>
+  </ul>
+  <h3>Reliability expectations</h3>
+  <p>TeslaFieldAI should communicate transient errors clearly and avoid implying that a model is available simply because the API endpoint is online. A request may fail when a free endpoint is sleeping, rate-limited, unavailable, or not privacy-eligible. The product should not silently switch to a paid model.</p>
+  <div class="callout"><b>Honest availability statement</b><br>TeslaFieldAI is an actively developed independent software project. Feature availability can vary with provider status, free-tier limits, deployment configuration, network conditions, and browser support.</div>
+  <div class="footer"><span>BMR Inc. · TeslaFieldAI</span><span>06 / OPERATIONS</span></div>
+</section>
+
+<section class="sheet">
+  <div class="eyebrow">06 · Roadmap</div>
+  <h2>Development direction</h2>
+  <p>The roadmap below is a proposed engineering sequence, not a claim that the features are already available.</p>
+  <table>
+    <thead><tr><th>Stage</th><th>Focus</th><th>Acceptance direction</th></tr></thead>
+    <tbody>
+      <tr><td>01 · Reliability</td><td>Shared rate limits and OAuth state.</td><td>Replace process-local state before scaling beyond one API instance; test replay and expiry behavior.</td></tr>
+      <tr><td>02 · Production readiness</td><td>Authentication, rules, and deployment smoke tests.</td><td>Verify authorized domains, owner isolation, CORS, API routes, and secret rotation.</td></tr>
+      <tr><td>03 · Conversation experience</td><td>History and client recovery.</td><td>Complete Firestore setup and test sync, offline fallback, and account switching.</td></tr>
+      <tr><td>04 · Voice experience</td><td>Improve transcription and speech output.</td><td>Measure browser compatibility, latency, failure handling, and user consent.</td></tr>
+      <tr><td>05 · Responsible model routing</td><td>Transparent model catalogue and privacy handling.</td><td>Keep paid models disabled unless explicitly approved; show provider and availability honestly.</td></tr>
+      <tr><td>06 · Advanced features</td><td>Evaluate file understanding and live duplex voice.</td><td>Implement only after secure upload, retention, moderation, and real-time transport designs are reviewed.</td></tr>
+    </tbody>
+  </table>
+  <h3>Project governance</h3>
+  <p>TeslaFieldAI is an independent project developed under BMR Inc. Project descriptions and release notes should distinguish built features from planned features. Product claims should be supported by reproducible tests, current deployment evidence, and published limitations.</p>
+  <h3>References</h3>
+  <p class="links"><a href="https://github.com/MohammedRiyashB/teslafield">TeslaFieldAI source repository and technical README</a><br><a href="https://teslafieldai.web.app/">Public product website</a><br><a href="https://teslafield-api.onrender.com/">API base URL</a><br><a href="https://teslafield-api.onrender.com/mcp">MCP endpoint</a></p>
+  <div class="callout"><b>Important notice</b><br>TeslaFieldAI is an independent software project and is not affiliated with, endorsed by, or sponsored by Tesla, Inc. AI output may be inaccurate and should not be treated as professional, medical, legal, financial, or emergency advice.</div>
+  <div class="footer"><span>TESLAFIELDAI · BMR INC.</span><span>07 / ROADMAP & NOTES</span></div>
+</section>
+</main>
+</body>
+</html>
