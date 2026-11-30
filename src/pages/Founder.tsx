@@ -5,6 +5,17 @@ import { Link } from 'react-router-dom';
 import { PageMeta } from '../components/PageMeta';
 
 const founderImage = 'https://d2ol7oe51mr4n9.cloudfront.net/user_39eWi9jgHoRRmwAQ31be4YCdRoK/8d26bdaa-b365-4d83-a733-476002f79215.jpg';
+const founderBirthDate = new Date(2007, 4, 10); // 10 May 2007 (DD/MM/YYYY)
+
+function getFounderAge(today = new Date()) {
+  let age = today.getFullYear() - founderBirthDate.getFullYear();
+  const birthdayHasPassed =
+    today.getMonth() > founderBirthDate.getMonth() ||
+    (today.getMonth() === founderBirthDate.getMonth() &&
+      today.getDate() >= founderBirthDate.getDate());
+  if (!birthdayHasPassed) age -= 1;
+  return age;
+}
 
 const founderSchema = {
   '@context': 'https://schema.org',
@@ -17,6 +28,7 @@ const founderSchema = {
     name: 'Mohammed Riyash B.',
     alternateName: 'Mohammed Riyash B',
     jobTitle: 'Founder & AI Developer',
+    birthDate: '2007-05-10',
     description: 'Mohammed Riyash B. is the founder of BMR Inc. and an independent AI developer building digital products across AI-assisted interaction, real-time communication, and weather visualization.',
     image: founderImage,
     url: 'https://bmrinc.web.app/founder',
@@ -66,6 +78,7 @@ const projects = [
 ];
 
 export function Founder() {
+  const founderAge = getFounderAge();
   useEffect(() => {
     const script = document.createElement('script');
     script.type = 'application/ld+json';
@@ -147,9 +160,9 @@ export function Founder() {
 
         <section className="grid grid-cols-2 gap-3 sm:gap-4 mb-4" aria-label="Founder details">
           <div className="rounded-2xl bg-[#25272f] border border-white/5 p-4 sm:p-6">
-            <h2 className="text-sm sm:text-base text-[#e5e7eb] font-medium">Role</h2>
-            <p className="text-lg sm:text-2xl font-semibold text-white mt-4 leading-tight">Founder</p>
-            <p className="text-xs sm:text-sm text-[#c2c5ce] mt-1">AI Developer</p>
+            <h2 className="text-sm sm:text-base text-[#e5e7eb] font-medium">Age</h2>
+            <p className="text-lg sm:text-2xl font-semibold text-white mt-4 leading-tight">{founderAge} years</p>
+            <p className="text-xs sm:text-sm text-[#c2c5ce] mt-1">10 May 2007</p>
           </div>
           <div className="rounded-2xl bg-[#25272f] border border-white/5 p-4 sm:p-6">
             <h2 className="text-sm sm:text-base text-[#e5e7eb] font-medium">Founded</h2>
