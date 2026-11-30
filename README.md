@@ -1,6 +1,6 @@
 # BMR Inc. — Official Corporate Website
 
-This repository contains the source code for the official BMR Inc. corporate website, serving as the global presence for BMR Inc., the parent organization of intelligent technologies such as UmeTVChat and EARTH AI.
+This repository contains the source code for the official BMR Inc. corporate website, serving as the global presence for BMR Inc., the parent organization of projects including UmeTVChat, TeslaFieldAI, and EarthWeatherChannel.
 
 
 ## Official Links
@@ -13,10 +13,11 @@ This repository contains the source code for the official BMR Inc. corporate web
 ## Products
 
 - **UmeTVChat** — Random video and text communication platform
-- **EARTH AI** — Artificial intelligence research and development project
+- **TeslaFieldAI** — Independent AI assistant project with authenticated chat, a Qwen3-based default chat engine, optional free-only model routing, speech tools, and an MCP/OAuth connector
+- **EarthWeatherChannel** — 3D global weather explorer featuring satellite imagery, forecast visualizations, historical radar frames, and curated severe-storm event data
 
 ## Project Purpose
-To provide a secure, ultra-high-performance, accessible (WCAG 2.2 AA), and visually premium interface that clearly communicates the BMR Inc. brand identity, values, and product portfolio to investors, clients, and partners.
+To provide a secure, accessible, and visually premium interface that clearly communicates the BMR Inc. brand identity, values, and portfolio: UmeTVChat, TeslaFieldAI, and EarthWeatherChannel.
 
 ## Architecture
 
