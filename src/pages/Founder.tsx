@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowUpRight, Mail, Github, Linkedin, Cpu, MessageCircle, Cl
 import { Link } from 'react-router-dom';
 import { PageMeta } from '../components/PageMeta';
 
-const founderImage = 'https://d2ol7oe51mr4n9.cloudfront.net/user_39eWi9jgHoRRmwAQ31be4YCdRoK/8d26bdaa-b365-4d83-a733-476002f79215.jpg';
+const founderImage = 'https://bmrinc.web.app/images/founder.webp';
 const founderBirthDate = new Date(2007, 4, 10); // 10 May 2007 (DD/MM/YYYY)
 
 function getFounderAge(today = new Date()) {
@@ -24,14 +24,14 @@ const founderSchema = {
   name: 'Mohammed Riyash B — Founder & AI Developer',
   url: 'https://bmrinc.web.app/founder',
   inLanguage: 'en-IN',
-  dateModified: '2026-11-30',
+  dateModified: '2026-11-30T21:45:00+05:30',
   mainEntity: {
     '@type': 'Person',
     '@id': 'https://bmrinc.web.app/founder#person',
     name: 'Mohammed Riyash B',
     url: 'https://bmrinc.web.app/founder',
     mainEntityOfPage: 'https://bmrinc.web.app/founder',
-    image: [founderImage, 'https://bmrinc.web.app/founder.jpg'],
+    image: founderImage,
     birthDate: '2007-05-10',
     jobTitle: 'Founder & AI Developer',
     description: 'Mohammed Riyash B is an independent AI developer and the founder of BMR Inc., an independent technology initiative. His public project portfolio includes TeslaFieldAI, EarthWeatherChannel, and UmeTVChat.',
@@ -156,8 +156,8 @@ export function Founder() {
             src={founderImage}
             alt="Mohammed Riyash B, Founder and AI Developer at BMR Inc."
             className="w-full aspect-[4/3] sm:aspect-[16/10] md:aspect-[16/9] max-h-[680px] object-cover object-[center_28%]"
-            width="1280"
-            height="1183"
+            width="400"
+            height="500"
             fetchPriority="high"
             decoding="async"
           />
